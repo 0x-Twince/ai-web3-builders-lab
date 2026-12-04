@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A research workspace for organizing questions, notes and sources.">
+<title>Research Desk | AI & Web3 Builders Lab</title>
+
+<style>
+:root {
+  --bg: #0b1010;
+  --panel: #131d1b;
+  --border: #293a34;
+  --text: #edf5f1;
+  --muted: #9aada6;
+  --accent: #65d6a4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  background: var(--accent);
+  color: #092217;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.tag {
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 8px;
+  border-radius: 20px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 50px);
+  margin: 15px 0;
+}
+
+.intro {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-top: 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  background: #0a1210;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: white;
+  font: inherit;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+}
+
+textarea {
+  min-height: 125px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+button {
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #1c2b25;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 5px 3px 0 0;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #092217;
+  border-color: var(--accent);
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.stat {
+  background: #0b1411;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.source {
+  background: #0b1411;
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.source a {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.source small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.notice {
+  background: #14251f;
+  color: #b9d9c9;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.status {
+  color: var(--accent);
+  font-size: 12px;
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 35px;
+}
+
+@media(max-width: 700px) {
+  .layout { grid-template-columns: 1fr; }
+  .container { padding: 22px 14px; }
+  .panel { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">R</div>
+    RESEARCH DESK
+  </div>
+  <div class="tag">VERSION 1.0</div>
+</header>
+
+<section>
+  <div class="eyebrow">AI & WEB3 BUILDERS LAB</div>
+  <h1>Turn questions into<br>organized research.</h1>
+  <p class="intro">
+    A focused workspace for investigating technical topics,
+    organizing findings and collecting research sources.
+    Start with a question and build your research step by step.
+  </p>
+</section>
+
+<div class="layout">
+
+<section class="panel">
+  <h2>Research workspace</h2>
+  <p class="hint">
+    Enter a research question, record your findings
+    and attach the sources you consulted.
+  </p>
+
+  <label for="question">Research question</label>
+  <textarea id="question"
+    placeholder="Example: How do Ethereum validators secure the network?"></textarea>
+
+  <label for="notes">Research notes and findings</label>
+  <textarea id="notes"
+    placeholder="Write your observations, findings and important details..."></textarea>
+
+  <label for="sourceTitle">Source title</label>
+  <input id="sourceTitle"
+    placeholder="Example: Ethereum Documentation">
+
+  <label for="sourceUrl">Source URL</label>
+  <input id="sourceUrl"
+    placeholder="https://example.com">
+
+  <br><br>
+
+  <button class="primary" id="addSource">+ Add Source</button>
+  <button id="copyBrief">Copy Research Brief</button>
+  <button id="clearAll">Clear Workspace</button>
+
+  <div class="status" id="status" aria-live="polite"></div>
+</section>
+
+<aside>
+
+<section class="panel">
+  <h2>Workspace overview</h2>
+  <p class="hint">Your current research activity.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="sourceCount">0</strong>
+      <span>Sources collected</span>
+    </div>
+
+    <div class="stat">
+      <strong id="noteCount">0</strong>
+      <span>Note characters</span>
+    </div>
+  </div>
+
+  <h2>Source library</h2>
+  <div id="sourceList">
+    <p class="hint">No sources added yet.</p>
+  </div>
+</section>
+
+<div class="notice">
+  <strong>Research integrity</strong><br>
+  Always verify information against original sources.
+  Adding a source does not automatically verify its claims.
+  Never store passwords, private keys or sensitive information here.
+</div>
+
+</aside>
+</div>
+
+<footer>
+  AI & Web3 Builders Lab · Open-source learning project
+  <br><br>
+  Research Desk — Early Development
+</footer>
+
+</div>
+
+<script>
+const sources = [];
+
+const get = id => document.getElementById(id);
+
+function status(message) {
+  get("status").textContent = message;
+}
+
+function updateWorkspace() {
+  get("sourceCount").textContent = sources.length;
+  get("noteCount").textContent = get("notes").value.length;
+
+  const list = get("sourceList");
+  list.replaceChildren();
+
+  if (sources.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "hint";
+    empty.textContent = "No sources added yet.";
+    list.appendChild(empty);
+    return;
+  }
+
+  sources.forEach(source => {
+    const item = document.createElement("div");
+    item.className = "source";
+
+    const link = document.createElement("a");
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = source.title;
+
+    const address = document.createElement("small");
+    address.textContent = source.url;
+
+    item.append(link, address);
+    list.appendChild(item);
+  });
+}
+
+get("addSource").addEventListener("click", () => {
+  const title = get("sourceTitle").value.trim();
+  const rawUrl = get("sourceUrl").value.trim();
+
+  if (!title || !rawUrl) {
+    status("Please enter both a source title and URL.");
+    return;
+  }
+
+  let url;
+
+  try {
+    url = new URL(rawUrl);
+  } catch {
+    status("Please enter a valid URL.");
+    return;
+  }
+
+  if (!["http:", "https:"].includes(url.protocol)) {
+    status("Only HTTP and HTTPS links are accepted.");
+    return;
+  }
+
+  sources.push({
+    title: title,
+    url: url.href
+  });
+
+  get("sourceTitle").value = "";
+  get("sourceUrl").value = "";
+
+  updateWorkspace();
+  status("Source successfully added.");
+});
+
+get("notes").addEventListener("input", updateWorkspace);
+
+get("copyBrief").addEventListener("click", async () => {
+  const question = get("question").value.trim();
+  const notes = get("notes").value.trim();
+
+  const sourceText = sources.map((s, i) =>
+    (i + 1) + ". " + s.title + " — " + s.url
+  ).join("\n");
+
+  const report =
+    "RESEARCH QUESTION\n" + (question || "Not provided") +
+    "\n\nRESEARCH NOTES\n" + (notes || "No notes yet") +
+    "\n\nSOURCES\n" + (sourceText || "No sources added");
+
+  try {
+    await navigator.clipboard.writeText(report);
+    status("Research brief copied successfully.");
+  } catch {
+    status("Clipboard unavailable. Please copy your notes manually.");
+  }
+});
+
+get("clearAll").addEventListener("click", () => {
+  if (!confirm("Are you sure you want to clear this workspace?")) {
+    return;
+  }
+
+  get("question").value = "";
+  get("notes").value = "";
+  get("sourceTitle").value = "";
+  get("sourceUrl").value = "";
+
+  sources.length = 0;
+
+  updateWorkspace();
+  status("Workspace cleared.");
+});
+
+updateWorkspace();
+</script>
+
+</body>
+</html>
