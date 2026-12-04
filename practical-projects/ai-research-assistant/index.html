@@ -327,6 +327,7 @@ footer {
 </div>
 
 <script>
+const STORAGE_KEY = "researchDeskWorkspace";
 const sources = [];
 
 const get = id => document.getElementById(id);
@@ -335,9 +336,75 @@ function status(message) {
   get("status").textContent = message;
 }
 
+// Save the research workspace in the browser.
+function saveWorkspace() {
+  const workspace = {
+    question: get("question").value,
+    notes: get("notes").value,
+    sources: sources
+  };
+
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(workspace)
+    );
+    status("All changes saved automatically.");
+  } catch (error) {
+    status("Unable to save. Browser storage may be full.");
+  }
+}
+
+// Restore previously saved research.
+function loadWorkspace() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) return;
+
+    const workspace = JSON.parse(saved);
+
+    if (!workspace || typeof workspace !== "object") return;
+
+    get("question").value =
+      typeof workspace.question === "string"
+        ? workspace.question : "";
+
+    get("notes").value =
+      typeof workspace.notes === "string"
+        ? workspace.notes : "";
+
+    if (Array.isArray(workspace.sources)) {
+      workspace.sources.forEach(source => {
+        if (
+          source &&
+          typeof source.title === "string" &&
+          typeof source.url === "string"
+        ) {
+          try {
+            const url = new URL(source.url);
+
+            if (["http:", "https:"].includes(url.protocol)) {
+              sources.push({
+                title: source.title,
+                url: url.href
+              });
+            }
+          } catch (error) {
+            // Ignore invalid saved URLs.
+          }
+        }
+      });
+    }
+  } catch (error) {
+    status("Could not restore saved research.");
+  }
+}
+
 function updateWorkspace() {
   get("sourceCount").textContent = sources.length;
-  get("noteCount").textContent = get("notes").value.length;
+  get("noteCount").textContent =
+    get("notes").value.length;
 
   const list = get("sourceList");
   list.replaceChildren();
@@ -368,12 +435,21 @@ function updateWorkspace() {
   });
 }
 
+// Automatically save question and notes.
+get("question").addEventListener("input", saveWorkspace);
+
+get("notes").addEventListener("input", () => {
+  updateWorkspace();
+  saveWorkspace();
+});
+
+// Add a research source.
 get("addSource").addEventListener("click", () => {
   const title = get("sourceTitle").value.trim();
   const rawUrl = get("sourceUrl").value.trim();
 
   if (!title || !rawUrl) {
-    status("Please enter both a source title and URL.");
+    status("Please enter a source title and URL.");
     return;
   }
 
@@ -387,7 +463,7 @@ get("addSource").addEventListener("click", () => {
   }
 
   if (!["http:", "https:"].includes(url.protocol)) {
-    status("Only HTTP and HTTPS links are accepted.");
+    status("Only HTTP and HTTPS links are allowed.");
     return;
   }
 
@@ -400,11 +476,10 @@ get("addSource").addEventListener("click", () => {
   get("sourceUrl").value = "";
 
   updateWorkspace();
-  status("Source successfully added.");
+  saveWorkspace();
 });
 
-get("notes").addEventListener("input", updateWorkspace);
-
+// Copy the research brief.
 get("copyBrief").addEventListener("click", async () => {
   const question = get("question").value.trim();
   const notes = get("notes").value.trim();
@@ -414,22 +489,24 @@ get("copyBrief").addEventListener("click", async () => {
   ).join("\n");
 
   const report =
-    "RESEARCH QUESTION\n" + (question || "Not provided") +
-    "\n\nRESEARCH NOTES\n" + (notes || "No notes yet") +
-    "\n\nSOURCES\n" + (sourceText || "No sources added");
+    "RESEARCH QUESTION\n" +
+    (question || "Not provided") +
+    "\n\nRESEARCH NOTES\n" +
+    (notes || "No notes yet") +
+    "\n\nSOURCES\n" +
+    (sourceText || "No sources added");
 
   try {
     await navigator.clipboard.writeText(report);
     status("Research brief copied successfully.");
   } catch {
-    status("Clipboard unavailable. Please copy your notes manually.");
+    status("Clipboard unavailable. Please copy manually.");
   }
 });
 
+// Clear the workspace and its saved browser data.
 get("clearAll").addEventListener("click", () => {
-  if (!confirm("Are you sure you want to clear this workspace?")) {
-    return;
-  }
+  if (!confirm("Clear all research and saved data?")) return;
 
   get("question").value = "";
   get("notes").value = "";
@@ -438,11 +515,20 @@ get("clearAll").addEventListener("click", () => {
 
   sources.length = 0;
 
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    status("Could not clear browser storage.");
+  }
+
   updateWorkspace();
   status("Workspace cleared.");
 });
 
+// Restore saved data when the application opens.
+loadWorkspace();
 updateWorkspace();
+
 </script>
 
 </body>
